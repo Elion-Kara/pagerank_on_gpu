@@ -35,13 +35,13 @@ cd ..
 make clean
 make USE_NCCL=0
 for MATRIX in "${MATRICES[@]}";do
-    mpirun -np 4 --bind-to none ./PageRank_GPU CSR gpu "$MAT_DIR/$MATRIX"
+    mpirun -np 4 --bind-to none ./PageRank_GPU CSR both "$MAT_DIR/$MATRIX"
 done
 
 # NCCL
 make clean
 make USE_NCCL=1
 for MATRIX in "${MATRICES[@]}";do
-    mpirun -np 4 --bind-to none ./PageRank_GPU CSR gpu "$MAT_DIR/$MATRIX"
+    mpirun -np 4 --bind-to none ./PageRank_GPU CSR both "$MAT_DIR/$MATRIX"
 done
 

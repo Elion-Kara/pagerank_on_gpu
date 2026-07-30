@@ -27,6 +27,12 @@ enum ExecMode {
     BOTH
 };
 
+enum TestMode {
+    STRONG,
+    COMM,
+    FORMAT
+};
+
 // –– Main Loop ––
 int main(int argc, char *argv[])
 {
@@ -260,11 +266,11 @@ int main(int argc, char *argv[])
             if (format == COO_FORMAT){
                 sort_coo_by_destination(&d_g_coo);
                 
-                run_gpu_benchmark("COO Vector", launch_pagerank_coo,
-                    &d_g_coo, d_pr, d_pr_next,
-                    DAMPING_FACTOR, TOLERANCE, WARMUP, NITER, MAX_ITER,
-                    h_ranks_final_ref, h_iters, VAL_TOLERANCE, 
-                    p_comm);
+                // run_gpu_benchmark("COO Vector", launch_pagerank_coo,
+                //     &d_g_coo, d_pr, d_pr_next,
+                //     DAMPING_FACTOR, TOLERANCE, WARMUP, NITER, MAX_ITER,
+                //     h_ranks_final_ref, h_iters, VAL_TOLERANCE, 
+                //     p_comm);
 
                 run_gpu_benchmark("COO cuSPARSE", launch_pagerank_coo_cusparse,
                     &d_g_coo, d_pr, d_pr_next,
@@ -272,16 +278,18 @@ int main(int argc, char *argv[])
                     h_ranks_final_ref, h_iters, VAL_TOLERANCE,
                     p_comm);
             }else if (format == CSR_FORMAT){
-                // run_gpu_benchmark("CSR Scalar", launch_pagerank_csr_scalar,
-                //     &d_g_csr, d_pr, d_pr_next,
-                //     DAMPING_FACTOR, TOLERANCE, WARMUP, NITER, MAX_ITER,
-                //     h_ranks_final_ref, h_iters, VAL_TOLERANCE, 
-                //     p_comm); 
-                // run_gpu_benchmark("CSR Block", launch_pagerank_csr_block,
-                //     &d_g_csr, d_pr, d_pr_next,
-                //     DAMPING_FACTOR, TOLERANCE, WARMUP, NITER, MAX_ITER,
-                //     h_ranks_final_ref, h_iters, VAL_TOLERANCE, 
-                //     p_comm); 
+                if (mode == BOTH){
+                    run_gpu_benchmark("CSR Scalar", launch_pagerank_csr_scalar,
+                        &d_g_csr, d_pr, d_pr_next,
+                        DAMPING_FACTOR, TOLERANCE, WARMUP, NITER, MAX_ITER,
+                        h_ranks_final_ref, h_iters, VAL_TOLERANCE, 
+                        p_comm); 
+                    run_gpu_benchmark("CSR Block", launch_pagerank_csr_block,
+                        &d_g_csr, d_pr, d_pr_next,
+                        DAMPING_FACTOR, TOLERANCE, WARMUP, NITER, MAX_ITER,
+                        h_ranks_final_ref, h_iters, VAL_TOLERANCE, 
+                        p_comm);
+                } 
                 run_gpu_benchmark("CSR Hybrid", launch_pagerank_static_csr,
                     &d_g_csr, d_pr, d_pr_next,
                     DAMPING_FACTOR, TOLERANCE, WARMUP, NITER, MAX_ITER,

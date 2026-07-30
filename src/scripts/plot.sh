@@ -12,8 +12,9 @@
 #SBATCH --error=../../results/plot.err
 
 module load Python/3.12.3-GCCcore-13.3.0 
+
 pip install matplotlib numpy
+
 python plot_comm.py ../../results/comm.out
-python plot_scaling.py ../../results/strong_scalability.out
-python plot_coo_vs_csr.py ../../results/format.out
+python plot_scaling.py ../../results/strong_scaling.out
 

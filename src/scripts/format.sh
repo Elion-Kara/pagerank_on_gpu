@@ -18,7 +18,8 @@ module load NVHPC/nvhpc/24.7
 module load UCX-CUDA
 
 
-MATRICES=("indochina-2004.mtx"
+MATRICES=(
+            "indochina-2004.mtx"
             "webbase-2001.mtx"
             "it-2004.mtx"
             "com-Orkut.mtx"
@@ -31,7 +32,6 @@ MAT_DIR="../matrices"
 # TEST: format COO and CSR
 cd ..
 
-# MPI GPU-Aware
 make clean
 make USE_NCCL=1
 

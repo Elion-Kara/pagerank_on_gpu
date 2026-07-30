@@ -8,8 +8,8 @@
 #SBATCH --nodelist=edu01
 #SBATCH --cpus-per-task=2
 #SBATCH --job-name=PageRank_GPU
-#SBATCH --output=../../results/strong_scalinig.out
-#SBATCH --error=../../results/strong_scalinig.err
+#SBATCH --output=../../results/strong_scaling.out
+#SBATCH --error=../../results/strong_scaling.err
 
 module load OpenMPI/4.1.5-GCC-12.3.0
 module load CUDA/12.1.1
@@ -35,11 +35,12 @@ make USE_NCCL=1
 
 for MATRIX in "${MATRICES[@]}";do
     
-    mpirun -np 1 --bind-to none ./PageRank_GPU CSR both "$MAT_DIR/$MATRIX"
+    mpirun -np 1 --bind-to none ./PageRank_GPU CSR gpu "$MAT_DIR/$MATRIX"
 
     mpirun -np 2 --bind-to none ./PageRank_GPU CSR gpu "$MAT_DIR/$MATRIX"
 
     mpirun -np 4 --bind-to none ./PageRank_GPU CSR gpu "$MAT_DIR/$MATRIX"
+    
 done
 
 
