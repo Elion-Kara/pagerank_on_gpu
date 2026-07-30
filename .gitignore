@@ -1,0 +1,29 @@
+# Eseguibili e file oggetto (C/C++/CUDA)
+*.o
+PageRank_GPU
+
+# Dataset e matrici (evita di caricare file .mtx da svariati MB o GB)
+*.mtx
+matrices/
+!matrices/.gitkeep
+
+# Output e log di SLURM
+results/*.out
+results/*.err
+
+saved_ranks/
+
+# Cache di Python
+__pycache__/
+*.pyc
+
+# File temporanei generati dalla compilazione di LaTeX
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
