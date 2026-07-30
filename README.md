@@ -31,7 +31,7 @@ We need to populate ```/matrices/``` with data:
 sbatch get_matrices.sh
 ```
 ### 1. Cache validation
-Save the CPU results of dataset on Disk, used to avoid computation and time, and to validate (CSR) GPU executions: 
+Save the CPU results of dataset on Disk, to reduce execution times while validating (CSR) GPU execution results: 
 ```bash
 sbatch cache_results.sh
 ```
