@@ -134,10 +134,9 @@ Graph convert_coo_to_csr(const Graph* g_coo){
     g_csr.num_edges = g_coo->num_edges;
     g_csr.row_indices = NULL; 
 
-    // ── SHALLOW COPY: Ereditiamo i bounds dal grafo COO ──
     g_csr.partition_bounds = g_coo->partition_bounds;
 
-    // 1. Memory allocation
+    // Memory allocation
     gpuErrchk(cudaMallocHost((void**)&g_csr.row_ptr, (g_csr.num_vertices + 1) * sizeof(int)));
     memset(g_csr.row_ptr, 0, (g_csr.num_vertices + 1) * sizeof(int));
     gpuErrchk(cudaMallocHost((void**)&g_csr.col_indices, g_csr.num_edges * sizeof(int)));
@@ -150,18 +149,18 @@ Graph convert_coo_to_csr(const Graph* g_coo){
     
     memcpy(g_csr.out_degree, g_coo->out_degree, g_csr.num_vertices * sizeof(int));
 
-    // ── FASE 1: Istogram (Transpose) ──
+    // ── 1: Istogram (Transpose) ──
     for (int i = 0; i < g_coo->num_edges; i++) {
         int dest = g_coo->col_indices[i];
         g_csr.row_ptr[dest + 1]++; 
     }
 
-    // ── FASE 2: Prefix-Sum (Somma Cumulata Esclusiva) ──
+    // ── 2: Prefix-Sum  ──
     for (int i = 0; i < g_csr.num_vertices; i++) {
         g_csr.row_ptr[i + 1] += g_csr.row_ptr[i];
     }
 
-    // ── FASE 3: Scatter (Distribuzione e Ordinamento implicito) ──
+    // ──3: Scatter  ──
     int* current_row_offset = (int*)malloc(g_csr.num_vertices * sizeof(int));
     for (int i = 0; i < g_csr.num_vertices; i++) {
         current_row_offset[i] = g_csr.row_ptr[i];
@@ -234,7 +233,6 @@ void free_host_graph(Graph *g) {
             gpuErrchk(cudaFreeHost(g->row_indices)); 
             g->row_indices = NULL; 
         }
-        // partition_bounds è allocato con calloc(), quindi usiamo il free() standard
         if (g->partition_bounds) { 
             free(g->partition_bounds); 
             g->partition_bounds = NULL; 

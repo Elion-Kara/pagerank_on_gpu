@@ -27,16 +27,9 @@ enum ExecMode {
     BOTH
 };
 
-enum TestMode {
-    STRONG,
-    COMM,
-    FORMAT
-};
-
 // –– Main Loop ––
 int main(int argc, char *argv[])
 {
-
     //
     // ––– MPI SETUP –––
     //
@@ -88,7 +81,6 @@ int main(int argc, char *argv[])
         return EXIT_FAILURE;
     } 
 
-    /// FIXME: is it needed?
     srand(42);
 
     // Read Test format from input
@@ -171,7 +163,6 @@ int main(int argc, char *argv[])
             int total_elements_sent = 0;
             int total_elements_recv = 0;
             
-            // Somma i vertici scambiati con tutti gli altri rank
             for (int i = 0; i < comm.size; i++) {
                 total_elements_sent += comm.send_counts[i];
                 total_elements_recv += comm.recv_counts[i];
@@ -190,8 +181,6 @@ int main(int argc, char *argv[])
         //
         if (mode == CPU_ONLY || mode == BOTH){
                 
-            // OTTIMIZZAZIONE 1: Ritarda la conversione CSR globale a questo punto, 
-            // DOPO che distribute_matrix_1D ha finito di usare la RAM per lo smistamento.
             if (myid == 0 && format == CSR_FORMAT) {
                 global_csr = convert_coo_to_csr(&global_coo);
             }
@@ -220,7 +209,6 @@ int main(int argc, char *argv[])
                 }
             }
 
-            // OTTIMIZZAZIONE 2: "Svuota il cestino" prima di attivare le GPU.
             if (myid == 0) {
                 free_host_graph(&global_coo);
                 if (format == CSR_FORMAT) free_host_graph(&global_csr);
@@ -240,11 +228,10 @@ int main(int argc, char *argv[])
             }else if(format == CSR_FORMAT){
                 d_g_csr = copy_graph_to_device(&h_g_csr);
             }
-            // Allocazione vettori PageRank su GPU (usando num_vertices)
+            // Allocating Pagerank vectors on GPU 
             gpuErrchk(cudaMalloc((void**)&d_pr, h_g_coo.num_vertices * sizeof(float)));
             gpuErrchk(cudaMalloc((void**)&d_pr_next, h_g_coo.num_vertices * sizeof(float)));
             
-            // Copia del vettore iniziale
             gpuErrchk(cudaMemcpy(d_pr, h_ranks, h_g_coo.num_vertices * sizeof(float), cudaMemcpyHostToDevice));
             
             // Read reference if only gpu exec is running
@@ -252,6 +239,7 @@ int main(int argc, char *argv[])
                 char rank_filepath[256];
                 generate_rank_filename(filename, rank_filepath, sizeof(rank_filepath));
                 if (load_reference_from_file(rank_filepath, h_ranks_final_ref, h_g_coo.num_vertices, &h_iters)){
+                    // DEBUG
                     // fprintf(stdout, " [*] Reference loaded successfully from: %s\n", rank_filepath);
                 }else{
                     fprintf(stderr, " [!] Error: Reference file %s is corrupted or doesn't match current graph size.\n", rank_filepath);
@@ -266,11 +254,11 @@ int main(int argc, char *argv[])
             if (format == COO_FORMAT){
                 sort_coo_by_destination(&d_g_coo);
                 
-                // run_gpu_benchmark("COO Vector", launch_pagerank_coo,
-                //     &d_g_coo, d_pr, d_pr_next,
-                //     DAMPING_FACTOR, TOLERANCE, WARMUP, NITER, MAX_ITER,
-                //     h_ranks_final_ref, h_iters, VAL_TOLERANCE, 
-                //     p_comm);
+                run_gpu_benchmark("COO Vector", launch_pagerank_coo,
+                    &d_g_coo, d_pr, d_pr_next,
+                    DAMPING_FACTOR, TOLERANCE, WARMUP, NITER, MAX_ITER,
+                    h_ranks_final_ref, h_iters, VAL_TOLERANCE, 
+                    p_comm);
 
                 run_gpu_benchmark("COO cuSPARSE", launch_pagerank_coo_cusparse,
                     &d_g_coo, d_pr, d_pr_next,
