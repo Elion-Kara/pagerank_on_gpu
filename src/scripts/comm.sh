@@ -7,7 +7,7 @@
 #SBATCH --mem=64G
 #SBATCH --nodelist=edu01
 #SBATCH --cpus-per-task=2
-#SBATCH --job-name=PageRank_GPU
+#SBATCH --job-name=PR_comm
 #SBATCH --output=../../results/comm.out
 #SBATCH --error=../../results/comm.err
 

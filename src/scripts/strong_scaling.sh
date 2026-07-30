@@ -7,7 +7,7 @@
 #SBATCH --mem=64G
 #SBATCH --nodelist=edu01
 #SBATCH --cpus-per-task=2
-#SBATCH --job-name=PageRank_GPU
+#SBATCH --job-name=strong_scal
 #SBATCH --output=../../results/strong_scaling.out
 #SBATCH --error=../../results/strong_scaling.err
 
