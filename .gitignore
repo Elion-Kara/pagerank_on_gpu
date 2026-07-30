@@ -4,14 +4,14 @@ PageRank_GPU
 
 # Dataset e matrici (evita di caricare file .mtx da svariati MB o GB)
 *.mtx
-matrices/
+matrices/*.mtx
 !matrices/.gitkeep
 
 # Output e log di SLURM
 results/*.out
 results/*.err
 
-saved_ranks/
+saved_ranks/*.bin
 
 # Cache di Python
 __pycache__/
