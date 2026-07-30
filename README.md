@@ -45,7 +45,7 @@ sbatch format.sh
 sbatch comm.sh
 
 # STRONG SCALING
-sbatch run_SC.sh
+sbatch strong_scaling.sh
 
 # PLOT GRAPHS
 sbatch plot.sh
