@@ -11,19 +11,11 @@ matrices/*.mtx
 results/*.out
 results/*.err
 
+*.bin
 saved_ranks/*.bin
+!saved_ranks/.gitkeep
 
 # Cache di Python
 __pycache__/
 *.pyc
 
-# File temporanei generati dalla compilazione di LaTeX
-*.aux
-*.bbl
-*.blg
-*.log
-*.out
-*.toc
-*.fls
-*.fdb_latexmk
-*.synctex.gz
