@@ -1,7 +1,7 @@
 # PageRank Investigation on Nvidia GPU
 
 
-Single- and multi-GPU implementation of \PageRank on Nvidia Ampere GPUs, comparing COO (edge-parallel / push) and CSR (vertex-parallel / pull) sparse representations, with a degree-aware hybrid CSR kernel, a cuSPARSE baseline for both formats, and a distributed-memory extension (1D partitioning, GPU-aware MPI and NCCL backends).
+Single- and multi-GPU implementation of **PageRank** on **Nvidia Ampere GPUs**, comparing COO (edge-parallel / push) and CSR (vertex-parallel / pull) sparse representations, with a degree-aware hybrid CSR kernel, a cuSPARSE baseline for both formats, and a distributed-memory extension (1D partitioning, GPU-aware MPI and NCCL backends).
 
 _Course project for *GPU Computing* (MSc in Computer Science at University of Trento)._
 
